@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.875rem;
+
+  --background: #f9faff;
+  --foreground: #1a1f3c;
+  --surface: #f2f4fb;
+  --card: #ffffff;
+  --card-foreground: #1a1f3c;
+
+  --primary: #3b5adb;
+  --primary-foreground: #f9faff;
+  --primary-glow: #5c7cfa;
+
+  --cyan: #74c0fc;
+  --cyan-foreground: #1a1f3c;
+
+  --secondary: #eef0f8;
+  --secondary-foreground: #2c3166;
+  --muted: #f0f2f9;
+  --muted-foreground: #6c7293;
+  --accent: #dde5ff;
+  --accent-foreground: #2c3266;
+  --destructive: #e03131;
+  --destructive-foreground: #fff;
+  --border: #dde3f0;
+  --input: #e8ecf5;
+  --ring: #5c7cfa;
+
+  --gradient-hero: linear-gradient(135deg, #3b5adb 0%, #4c6ef5 50%, #74c0fc 100%);
+  --gradient-primary: linear-gradient(135deg, #3b5adb, #5c7cfa);
+  --gradient-accent: linear-gradient(135deg, #74c0fc, #5c7cfa);
+  --gradient-text: linear-gradient(135deg, #3b5adb, #4c9cdc);
+  --shadow-soft: 0 10px 30px -12px rgba(59,90,219,0.18);
+  --shadow-glow: 0 20px 60px -20px rgba(92,124,250,0.45);
+  --shadow-card: 0 4px 20px -8px rgba(48,72,180,0.12);
+}
+
+.dark {
+  --background: #0f1124;
+  --foreground: #f0f2ff;
+  --surface: #161a30;
+  --card: #1a1e35;
+  --card-foreground: #f0f2ff;
+  --primary: #748ffc;
+  --primary-foreground: #0f1124;
+  --primary-glow: #91a7ff;
+  --cyan: #a5d8ff;
+  --cyan-foreground: #0f1124;
+  --secondary: #1e2240;
+  --secondary-foreground: #f0f2ff;
+  --muted: #1e2240;
+  --muted-foreground: #8892c0;
+  --accent: #252a4a;
+  --accent-foreground: #f0f2ff;
+  --border: rgba(255,255,255,0.1);
+  --input: rgba(255,255,255,0.12);
+  --ring: #748ffc;
+  --shadow-soft: 0 10px 30px -12px rgba(0,0,0,0.5);
+  --shadow-glow: 0 20px 60px -20px rgba(116,143,252,0.4);
+  --shadow-card: 0 4px 20px -8px rgba(0,0,0,0.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gradient-hero { background: var(--gradient-hero); }
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-accent { background: var(--gradient-accent); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .glass {
+    background: color-mix(in srgb, var(--card) 70%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-glow);
+  }
+  .blink-caret {
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .bg-background { background-color: var(--background); }
+  .bg-foreground { background-color: var(--foreground); }
+  .bg-card { background-color: var(--card); }
+  .bg-primary { background-color: var(--primary); }
+  .bg-secondary { background-color: var(--secondary); }
+  .bg-muted { background-color: var(--muted); }
+  .bg-accent { background-color: var(--accent); }
+  .bg-surface { background-color: var(--surface); }
+
+  .text-foreground { color: var(--foreground); }
+  .text-muted-foreground { color: var(--muted-foreground); }
+  .text-primary { color: var(--primary); }
+  .text-primary-foreground { color: var(--primary-foreground); }
+  .text-secondary-foreground { color: var(--secondary-foreground); }
+  .text-accent-foreground { color: var(--accent-foreground); }
+  .text-cyan { color: var(--cyan); }
+  .text-cyan-foreground { color: var(--cyan-foreground); }
+  .text-background { color: var(--background); }
+
+  .border-border { border-color: var(--border); }
+  .border-input { border-color: var(--input); }
+  .border-primary { border-color: var(--primary); }
+  .border-foreground\/80 { border-color: rgba(26,31,60,0.8); }
+  .dark .border-foreground\/80 { border-color: rgba(240,242,255,0.8); }
+
+  .ring-primary\/20 { --tw-ring-color: rgba(59,90,219,0.2); }
+
+  .from-primary { --tw-gradient-from: var(--primary); }
+  .via-cyan { --tw-gradient-via: var(--cyan); }
+  .to-primary { --tw-gradient-to: var(--primary); }
+}
